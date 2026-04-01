@@ -1,0 +1,27 @@
+CREATE OR REPLACE VIEW v_audit_sicurezza_csv AS
+SELECT
+    'ID_ATTIVITA;DESCRIZIONE_ATTIVITA;RESPONSABILE;ID_RISORSA;NOME_RISORSA;CRITICITA_RISORSA;FORNITORE;PRIVILEGIO_ASSEGNATO' as riga_csv
+FROM DUAL
+UNION ALL
+SELECT
+    ac.id_attivita || ';' ||
+    p_owner.divisione_interna || ';' ||
+    p_resp.nome || ' ' || p_resp.cognome || ';' ||
+    r.id_risorsa || ';' ||
+    r.nome_risorsa || ';' ||
+    r.livello_critico || ';' ||
+    pe.denominazione_sociale || ';' ||
+    pr.tipologia_privilegio
+FROM attivita_critica ac
+JOIN profilo p_owner ON ac.id_proprietario_attivita = p_owner.id_credenziale
+JOIN infrastruttura i ON ac.id_attivita = i.id_servizio
+JOIN risorsa r ON i.id_risorsa = r.id_risorsa
+JOIN profilo p_resp ON r.id_responsabile = p_resp.id_credenziale
+JOIN partner_esterno pe ON r.cod_partner_esterno = pe.codice_fiscale_piva
+JOIN privilegi ps ON p_resp.id_credenziale = ps.id_codice
+JOIN privilegio pr ON ps.id_privilegio = pr.id
+ORDER BY 1;
+Questa vista genera un flusso di dati in formato CSV che integra le attività di business con l'infrastruttura tecnica e i controlli di sicurezza. Navigando attraverso sette tabelle correlate, associa ogni risorsa critica al suo fornitore, al responsabile tecnico e ai relativi privilegi di sistema. Il risultato finale è un report testuale unico, ideale per verifiche di conformità (compliance) e per monitorare la catena di responsabilità.
+
+
+

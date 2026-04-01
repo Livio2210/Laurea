@@ -1,0 +1,112 @@
+--tabella profilo
+CREATE TABLE Profilo (
+   id_credenziale VARCHAR2(50) PRIMARY KEY,
+nome VARCHAR2(100) NOT NULL,
+   cognome VARCHAR2(100) NOT NULL,
+   indirizzo_mail_lavoro VARCHAR2(150) NOT NULL UNIQUE,
+   qualifica_professionale VARCHAR2(100) NOT NULL,
+   area_competenza VARCHAR2(150),
+   divisione_interna VARCHAR2(150),
+   supervisore_riferimento VARCHAR2(50) REFERENCES profilo(id_credenziale),
+   grado_accesso VARCHAR2(20) CHECK (grado_accesso IN ('LIVELLO_1', 'LIVELLO_2', 'LIVELLO_3')),
+   riservatezza_informazioni VARCHAR2(10) CHECK (riservatezza_informazioni IN ('MINIMA', 'STANDARD', 'MASSIMA')),
+   abilitazione_sicurezza_ok NUMBER(1) DEFAULT 0 CHECK (abilitazione_sicurezza_ok IN (0, 1)),
+   condizione_account VARCHAR2(20) DEFAULT 'OPERATIVO' CHECK (condizione_account IN ('OPERATIVO', 'DISATTIVATO', 'INIBITO'))
+);
+
+
+--tabella 2 partner_esterno
+CREATE TABLE partner_esterno (
+codice_fiscale_piva VARCHAR2(20) PRIMARY KEY,
+denominazione_sociale VARCHAR2(200) NOT NULL,
+indice_importanza VARCHAR2(20), referente_assistenza VARCHAR2(150),
+CONSTRAINT check_importanza CHECK (indice_importanza IN ('FONDAMENTALE', 'IMPORTANTE', 'MARGINALE'))
+);
+
+
+--tabella risorsa
+CREATE TABLE risorsa (
+   id_risorsa VARCHAR2(50) PRIMARY KEY,
+   id_responsabile VARCHAR2(50) REFERENCES profilo(id_credenziale),
+   cod_partner_esterno VARCHAR2(20) REFERENCES partner_esterno(codice_fiscale_piva),
+   nome_risorsa VARCHAR2(150) NOT NULL,
+   tipo_risorsa VARCHAR2(50),
+   livello_critico VARCHAR2(10),
+   CONSTRAINT chk_tipo CHECK (tipo_risorsa IN ('HARDWARE', 'SOFTWARE', 'SERVIZIO')),
+   CONSTRAINT chk_critico CHECK (livello_critico IN ('BASSO', 'MEDIO', 'ALTO'))
+);
+
+
+
+
+--tabella resp_storico
+CREATE TABLE resp_storico (
+storico_id NUMBER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+id_risorsa VARCHAR2(50) REFERENCES risorsa(id_risorsa),
+responsabile_precedente VARCHAR2(50) REFERENCES profilo(id_credenziale),
+responsabile_successore VARCHAR2(50) REFERENCES profilo(id_credenziale),
+data_di_modifica TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+
+--tabella attivita_critica
+CREATE TABLE attivita_critica (
+id_attivita VARCHAR2(50) PRIMARY KEY,
+id_proprietario_attivita VARCHAR2(50) REFERENCES profilo(id_credenziale)
+);
+
+
+--tabella infrastruttura
+CREATE TABLE infrastruttura (
+   id_servizio VARCHAR2(50) REFERENCES attivita_critica(id_attivita),
+   id_risorsa VARCHAR2(50) REFERENCES risorsa(id_risorsa),
+   CONSTRAINT pk_infrastruttura PRIMARY KEY (id_servizio, id_risorsa)
+);
+
+
+
+
+
+
+
+
+--tabella privilegio
+CREATE TABLE privilegio (
+id NUMBER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+tipologia_privilegio VARCHAR2(50)
+);
+
+
+
+
+CREATE TABLE privilegi (
+id_codice VARCHAR2(50) REFERENCES profilo(id_credenziale),
+id_privilegio NUMBER REFERENCES privilegio(id),
+PRIMARY KEY (id_codice, id_privilegio)
+);
+
+
+--tabella registro
+CREATE TABLE registro (
+id_registro NUMBER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+data_evento TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+
+
+
+--tabella abilitazione stati
+CREATE TABLE abilitazione_stati (
+id_codice VARCHAR2(50) REFERENCES profilo(id_credenziale),
+cod_registro NUMBER REFERENCES registro(id_registro),
+PRIMARY KEY (id_codice, cod_registro)
+);
+
+
+  
+
+
+
+
+
+

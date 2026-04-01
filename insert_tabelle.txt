@@ -1,0 +1,140 @@
+
+
+-- ==========================================================
+-- 1. TABELLA: PROFILO (Indipendente)
+-- ==========================================================
+INSERT INTO Profilo (id_credenziale, nome, cognome, indirizzo_mail_lavoro, qualifica_professionale, area_competenza, divisione_interna, grado_accesso, riservatezza_informazioni, abilitazione_sicurezza_ok, condizione_account) VALUES
+('USR001', 'Alessandro', 'Rossi', 'a.rossi@hosp.it', 'CIO', 'Cybersecurity', 'IT Admin', 'LIVELLO_3', 'MASSIMA', 1, 'OPERATIVO');
+INSERT INTO Profilo (id_credenziale, nome, cognome, indirizzo_mail_lavoro, qualifica_professionale, area_competenza, divisione_interna, grado_accesso, riservatezza_informazioni, abilitazione_sicurezza_ok, condizione_account) VALUES
+('USR002', 'Beatrice', 'Verdi', 'b.verdi@hosp.it', 'Responsabile IT', 'Sistemi', 'Operations', 'LIVELLO_2', 'STANDARD', 1, 'OPERATIVO');
+INSERT INTO Profilo (id_credenziale, nome, cognome, indirizzo_mail_lavoro, qualifica_professionale, area_competenza, divisione_interna, grado_accesso, riservatezza_informazioni, abilitazione_sicurezza_ok, condizione_account) VALUES
+('USR003', 'Claudio', 'Neri', 'c.neri@hosp.it', 'Tecnico Senior', 'Networking', 'Infrastructure', 'LIVELLO_2', 'STANDARD', 1, 'OPERATIVO');
+INSERT INTO Profilo (id_credenziale, nome, cognome, indirizzo_mail_lavoro, qualifica_professionale, area_competenza, divisione_interna, grado_accesso, riservatezza_informazioni, abilitazione_sicurezza_ok, condizione_account) VALUES
+('USR004', 'Daniela', 'Bianchi', 'd.bianchi@hosp.it', 'Analista', 'Database', 'Data Unit', 'LIVELLO_1', 'MINIMA', 0, 'OPERATIVO');
+INSERT INTO Profilo (id_credenziale, nome, cognome, indirizzo_mail_lavoro, qualifica_professionale, area_competenza, divisione_interna, grado_accesso, riservatezza_informazioni, abilitazione_sicurezza_ok, condizione_account) VALUES
+('USR005', 'Enrico', 'Gialli', 'e.gialli@hosp.it', 'Sviluppatore', 'Software', 'DevOps', 'LIVELLO_1', 'MINIMA', 0, 'OPERATIVO');
+INSERT INTO Profilo (id_credenziale, nome, cognome, indirizzo_mail_lavoro, qualifica_professionale, area_competenza, divisione_interna, grado_accesso, riservatezza_informazioni, abilitazione_sicurezza_ok, condizione_account) VALUES
+('USR006', 'Francesca', 'Viola', 'f.viola@hosp.it', 'Admin Sanitario', 'Management', 'Direzione', 'LIVELLO_1', 'STANDARD', 1, 'OPERATIVO');
+INSERT INTO Profilo (id_credenziale, nome, cognome, indirizzo_mail_lavoro, qualifica_professionale, area_competenza, divisione_interna, grado_accesso, riservatezza_informazioni, abilitazione_sicurezza_ok, condizione_account) VALUES
+('USR007', 'Giorgio', 'Fabbri', 'g.fabbri@hosp.it', 'Specialista Sicurezza', 'Audit', 'Security', 'LIVELLO_2', 'MASSIMA', 1, 'OPERATIVO');
+INSERT INTO Profilo (id_credenziale, nome, cognome, indirizzo_mail_lavoro, qualifica_professionale, area_competenza, divisione_interna, grado_accesso, riservatezza_informazioni, abilitazione_sicurezza_ok, condizione_account) VALUES
+('USR008', 'Ilaria', 'Russo', 'i.russo@hosp.it', 'Help Desk', 'Supporto', 'Service Desk', 'LIVELLO_1', 'MINIMA', 0, 'OPERATIVO');
+INSERT INTO Profilo (id_credenziale, nome, cognome, indirizzo_mail_lavoro, qualifica_professionale, area_competenza, divisione_interna, grado_accesso, riservatezza_informazioni, abilitazione_sicurezza_ok, condizione_account) VALUES
+('USR009', 'Lorenzo', 'Costa', 'l.costa@hosp.it', 'Sistemista', 'Linux', 'Infrastructure', 'LIVELLO_1', 'STANDARD', 0, 'OPERATIVO');
+INSERT INTO Profilo (id_credenziale, nome, cognome, indirizzo_mail_lavoro, qualifica_professionale, area_competenza, divisione_interna, grado_accesso, riservatezza_informazioni, abilitazione_sicurezza_ok, condizione_account) VALUES
+('USR010', 'Marta', 'Ferri', 'm.ferri@hosp.it', 'Data Scientist', 'Ricerca', 'Sviluppo', 'LIVELLO_2', 'STANDARD', 1, 'OPERATIVO');
+
+
+-- ==========================================================
+-- 2. TABELLA: PARTNER_ESTERNO (Indipendente)
+-- ==========================================================
+INSERT INTO partner_esterno VALUES ('IT12345678901', 'MedTech Solutions', 'FONDAMENTALE', 'Dott. Marini');
+INSERT INTO partner_esterno VALUES ('IT09876543210', 'CloudCare Srl', 'IMPORTANTE', 'Sara Logli');
+INSERT INTO partner_esterno VALUES ('IT11122233344', 'CyberShield Inc', 'FONDAMENTALE', 'Tommaso Bruni');
+INSERT INTO partner_esterno VALUES ('IT55566677788', 'Office Supplies Spa', 'MARGINALE', 'Giulia Gatti');
+INSERT INTO partner_esterno VALUES ('IT77788899900', 'Servizi Integrati', 'IMPORTANTE', 'Marco Polo');
+INSERT INTO partner_esterno VALUES ('IT22233344455', 'HospSoft Custom', 'FONDAMENTALE', 'Elena Re');
+INSERT INTO partner_esterno VALUES ('IT99988877766', 'BioData Research', 'IMPORTANTE', 'Fabio Volo');
+INSERT INTO partner_esterno VALUES ('IT44455566677', 'Network Plus', 'MARGINALE', 'Anna Frank');
+INSERT INTO partner_esterno VALUES ('IT66677788899', 'Security Audit Ltd', 'IMPORTANTE', 'Paolo Rossi');
+INSERT INTO partner_esterno VALUES ('IT33344455566', 'Pulizie e CO', 'MARGINALE', 'Roberto Bolle');
+
+
+-- ==========================================================
+-- 3. TABELLA: PRIVILEGIO (Identity - Genera ID da 1 a 10)
+-- ==========================================================
+INSERT INTO privilegio (tipologia_privilegio) VALUES ('TOTALE');
+INSERT INTO privilegio (tipologia_privilegio) VALUES ('LETTURA');
+INSERT INTO privilegio (tipologia_privilegio) VALUES ('SCRITTURA');
+INSERT INTO privilegio (tipologia_privilegio) VALUES ('MODIFICA');
+INSERT INTO privilegio (tipologia_privilegio) VALUES ('CANCELLAZIONE');
+INSERT INTO privilegio (tipologia_privilegio) VALUES ('BACKUP');
+INSERT INTO privilegio (tipologia_privilegio) VALUES ('ADMIN');
+INSERT INTO privilegio (tipologia_privilegio) VALUES ('RETE');
+INSERT INTO privilegio (tipologia_privilegio) VALUES ('SICUREZZA');
+INSERT INTO privilegio (tipologia_privilegio) VALUES ('GUEST');
+
+
+-- ==========================================================
+-- 4. TABELLA: REGISTRO (Identity - Genera ID da 1 a 10)
+-- ==========================================================
+INSERT INTO registro (data_evento) SELECT CURRENT_TIMESTAMP FROM dual CONNECT BY level <= 10;
+
+
+-- ==========================================================
+-- 5. TABELLA: RISORSA (Dipende da Profilo e Partner)
+-- ==========================================================
+INSERT INTO risorsa VALUES ('RES001', 'USR001', 'IT12345678901', 'Server Cartelle Cliniche', 'HARDWARE', 'ALTO');
+INSERT INTO risorsa VALUES ('RES002', 'USR004', 'IT09876543210', 'Database SQL v19', 'SOFTWARE', 'ALTO');
+INSERT INTO risorsa VALUES ('RES003', 'USR003', 'IT11122233344', 'Firewall Perimetrale', 'HARDWARE', 'ALTO');
+INSERT INTO risorsa VALUES ('RES004', 'USR002', 'IT55566677788', 'Backup Cloud Settimanale', 'SERVIZIO', 'MEDIO');
+INSERT INTO risorsa VALUES ('RES005', 'USR005', 'IT22233344455', 'App Gestione Pazienti', 'SOFTWARE', 'ALTO');
+INSERT INTO risorsa VALUES ('RES006', 'USR009', 'IT44455566677', 'Router Reparto A', 'HARDWARE', 'MEDIO');
+INSERT INTO risorsa VALUES ('RES007', 'USR003', 'IT11122233344', 'VPN Aziendale', 'SERVIZIO', 'ALTO');
+INSERT INTO risorsa VALUES ('RES008', 'USR008', 'IT55566677788', 'Stampanti Uffici', 'HARDWARE', 'BASSO');
+INSERT INTO risorsa VALUES ('RES009', 'USR010', 'IT99988877766', 'Licenza AI Diagnosi', 'SOFTWARE', 'MEDIO');
+INSERT INTO risorsa VALUES ('RES010', 'USR002', 'IT77788899900', 'Manutenzione Gruppi Elettr.', 'SERVIZIO', 'ALTO');
+
+
+-- ==========================================================
+-- 6. TABELLA: ATTIVITA_CRITICA (Dipende da Profilo)
+-- ==========================================================
+INSERT INTO attivita_critica VALUES ('ACT001', 'USR001');
+INSERT INTO attivita_critica VALUES ('ACT002', 'USR001');
+INSERT INTO attivita_critica VALUES ('ACT003', 'USR002');
+INSERT INTO attivita_critica VALUES ('ACT004', 'USR002');
+INSERT INTO attivita_critica VALUES ('ACT005', 'USR006');
+INSERT INTO attivita_critica VALUES ('ACT006', 'USR007');
+INSERT INTO attivita_critica VALUES ('ACT007', 'USR006');
+INSERT INTO attivita_critica VALUES ('ACT008', 'USR007');
+INSERT INTO attivita_critica VALUES ('ACT009', 'USR010');
+INSERT INTO attivita_critica VALUES ('ACT010', 'USR010');
+
+
+-- ==========================================================
+-- 7. TABELLA PONTE: INFRASTRUTTURA (N:M tra Attività e Risorsa)
+-- ==========================================================
+INSERT INTO infrastruttura VALUES ('ACT001', 'RES001');
+INSERT INTO infrastruttura VALUES ('ACT001', 'RES002');
+INSERT INTO infrastruttura VALUES ('ACT002', 'RES003');
+INSERT INTO infrastruttura VALUES ('ACT003', 'RES005');
+INSERT INTO infrastruttura VALUES ('ACT004', 'RES007');
+INSERT INTO infrastruttura VALUES ('ACT005', 'RES001');
+INSERT INTO infrastruttura VALUES ('ACT006', 'RES003');
+INSERT INTO infrastruttura VALUES ('ACT007', 'RES010');
+INSERT INTO infrastruttura VALUES ('ACT008', 'RES003');
+INSERT INTO infrastruttura VALUES ('ACT009', 'RES009');
+
+
+-- ==========================================================
+-- 8. TABELLA PONTE: PRIVILEGI (Uso Subquery per ID)
+-- ==========================================================
+INSERT INTO privilegi (id_codice, id_privilegio) VALUES ('USR001', (SELECT id FROM privilegio WHERE tipologia_privilegio = 'TOTALE'));
+INSERT INTO privilegi (id_codice, id_privilegio) VALUES ('USR002', (SELECT id FROM privilegio WHERE tipologia_privilegio = 'LETTURA'));
+INSERT INTO privilegi (id_codice, id_privilegio) VALUES ('USR003', (SELECT id FROM privilegio WHERE tipologia_privilegio = 'BACKUP'));
+INSERT INTO privilegi (id_codice, id_privilegio) VALUES ('USR004', (SELECT id FROM privilegio WHERE tipologia_privilegio = 'LETTURA'));
+INSERT INTO privilegi (id_codice, id_privilegio) VALUES ('USR005', (SELECT id FROM privilegio WHERE tipologia_privilegio = 'GUEST'));
+INSERT INTO privilegi (id_codice, id_privilegio) VALUES ('USR006', (SELECT id FROM privilegio WHERE tipologia_privilegio = 'SCRITTURA'));
+INSERT INTO privilegi (id_codice, id_privilegio) VALUES ('USR007', (SELECT id FROM privilegio WHERE tipologia_privilegio = 'CANCELLAZIONE'));
+INSERT INTO privilegi (id_codice, id_privilegio) VALUES ('USR008', (SELECT id FROM privilegio WHERE tipologia_privilegio = 'RETE'));
+INSERT INTO privilegi (id_codice, id_privilegio) VALUES ('USR009', (SELECT id FROM privilegio WHERE tipologia_privilegio = 'MODIFICA'));
+INSERT INTO privilegi (id_codice, id_privilegio) VALUES ('USR010', (SELECT id FROM privilegio WHERE tipologia_privilegio = 'ADMIN'));
+
+
+-- ==========================================================
+-- 9. TABELLA PONTE: ABILITAZIONE_STATI (Uso ID reali 1..10)
+-- ==========================================================
+INSERT INTO abilitazione_stati (id_codice, cod_registro) VALUES ('USR001', 1);
+INSERT INTO abilitazione_stati (id_codice, cod_registro) VALUES ('USR002', 2);
+INSERT INTO abilitazione_stati (id_codice, cod_registro) VALUES ('USR003', 3);
+INSERT INTO abilitazione_stati (id_codice, cod_registro) VALUES ('USR004', 4);
+INSERT INTO abilitazione_stati (id_codice, cod_registro) VALUES ('USR005', 5);
+INSERT INTO abilitazione_stati (id_codice, cod_registro) VALUES ('USR006', 6);
+INSERT INTO abilitazione_stati (id_codice, cod_registro) VALUES ('USR007', 7);
+INSERT INTO abilitazione_stati (id_codice, cod_registro) VALUES ('USR008', 8);
+INSERT INTO abilitazione_stati (id_codice, cod_registro) VALUES ('USR009', 9);
+INSERT INTO abilitazione_stati (id_codice, cod_registro) VALUES ('USR010', 10);
+
+
+
+

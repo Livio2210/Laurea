@@ -1,0 +1,36 @@
+Primo trigger
+Questo trigger scrive automaticamente un record nella tabella registro ogni volta che un nuovo utente viene inserito nella tabella Profilo. È utilissimo per monitorare quando vengono creati nuovi account nel sistema.
+
+CREATE OR REPLACE TRIGGER trg_audit_nuovo_profilo
+AFTER INSERT ON Profilo
+FOR EACH ROW
+BEGIN
+    INSERT INTO registro (data_evento)
+    VALUES (CURRENT_TIMESTAMP);
+END;
+/
+
+
+Secondo trigger
+Questo è un trigger di tipo "storico". Ogni volta che aggiorni il id_responsabile di una Risorsa, il trigger salva automaticamente chi era il vecchio responsabile e chi è il nuovo nella tabella resp_storico.
+Così non dovrai mai fare inserimenti manuali in resp_storico,
+
+CREATE OR REPLACE TRIGGER trg_storico_risorsa
+AFTER UPDATE OF id_responsabile ON risorsa
+FOR EACH ROW
+BEGIN
+    INSERT INTO resp_storico (
+        id_risorsa, 
+        responsabile_precedente, 
+        responsabile_successore, 
+        data_di_modifica
+    )
+    VALUES (
+        :OLD.id_risorsa, 
+        :OLD.id_responsabile, 
+        :NEW.id_responsabile, 
+        CURRENT_TIMESTAMP
+    );
+END;
+/
+

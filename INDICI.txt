@@ -1,0 +1,25 @@
+Indici sulle Foreign Keys 
+CREATE INDEX idx_profilo_superv ON Profilo(supervisore_riferimento);
+
+CREATE INDEX idx_risorsa_resp ON risorsa(id_responsabile);
+CREATE INDEX idx_risorsa_partner ON risorsa(cod_partner_esterno);
+
+CREATE INDEX idx_storico_risorsa ON resp_storico(id_risorsa);
+CREATE INDEX idx_storico_resp_prec ON resp_storico(responsabile_precedente);
+CREATE INDEX idx_storico_resp_succ ON resp_storico(responsabile_successore);
+
+CREATE INDEX idx_att_crit_owner ON attivita_critica(id_proprietario_attivita);
+
+Relazioni tabelle di Lookup 
+CREATE INDEX idx_infra_risorsa ON infrastruttura(id_risorsa);
+CREATE INDEX idx_privilegi_tipo ON privilegi(id_privilegio);
+CREATE INDEX idx_abil_stati_reg ON abilitazione_stati(cod_registro);
+
+Indici per Ricerche Frequenti (Filtri WHERE)
+
+CREATE INDEX idx_profilo_nominativo ON Profilo(cognome, nome);
+CREATE INDEX idx_profilo_mail ON Profilo(indirizzo_mail_lavoro);
+CREATE INDEX idx_profilo_stato ON Profilo(condizione_account);
+
+CREATE INDEX idx_partner_nome ON partner_esterno(denominazione_sociale);
+CREATE INDEX idx_risorsa_nome ON risorsa(nome_risorsa);

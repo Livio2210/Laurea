@@ -1,0 +1,174 @@
+PRIMA QUERY DEL SISTEMA
+
+SELECT
+    pe.denominazione_sociale AS fornitore,
+    r.nome_risorsa AS risorsa_critica,
+    r.tipo_risorsa,
+    ac.id_attivita AS attivita_collegata,
+    p.nome || ' ' || p.cognome AS responsabile_interno,
+    p.indirizzo_mail_lavoro
+FROM
+    partner_esterno pe
+JOIN
+    risorsa r ON pe.codice_fiscale_piva = r.cod_partner_esterno
+JOIN
+    infrastruttura i ON r.id_risorsa = i.id_risorsa
+JOIN
+    attivita_critica ac ON i.id_servizio = ac.id_attivita
+JOIN
+    profilo p ON r.id_responsabile = p.id_credenziale
+WHERE
+    r.livello_critico = 'ALTO'
+    AND pe.indice_importanza IN ('FONDAMENTALE', 'IMPORTANTE')
+    AND p.condizione_account = 'OPERATIVO'
+ORDER BY
+    pe.denominazione_sociale ASC;
+
+
+Questa query seleziona i fornitori strategici e le loro risorse critiche (di tipo Hardware, Software o Servizio) associate ad attività aziendali rilevanti.
+Attraverso una catena di cinque tabelle, mette in relazione l'asset tecnologico con il suo responsabile interno, filtrando solo gli account operativi.
+Il risultato fornisce un quadro chiaro di chi gestisce cosa, partendo dal partner esterno fino alla supervisione interna, per monitorare i punti di maggiore vulnerabilità del sistema.
+
+
+
+
+SECONDA QUERY DEL SISTEMA
+SELECT
+    p.id_credenziale,
+    p.nome || ' ' || p.cognome AS utente,
+    pr.tipologia_privilegio,
+    r.nome_risorsa,
+    r.livello_critico,
+    reg.data_evento AS data_ultimo_aggiornamento_stato
+FROM
+    profilo p
+JOIN
+    privilegi ps ON p.id_credenziale = ps.id_codice
+JOIN
+    privilegio pr ON ps.id_privilegio = pr.id
+JOIN
+    risorsa r ON p.id_credenziale = r.id_responsabile
+JOIN
+    abilitazione_stati abs ON p.id_credenziale = abs.id_codice
+JOIN
+    registro reg ON abs.cod_registro = reg.id_registro
+WHERE
+    p.abilitazione_sicurezza_ok = 1
+    AND r.livello_critico IN ('MEDIO', 'ALTO')
+    AND p.grado_accesso = 'LIVELLO_3'
+ORDER BY
+    reg.data_evento DESC;
+
+
+Questa query mette in relazione sei tabelle per mappare i permessi di accesso degli utenti più qualificati alle risorse aziendali di maggior rilievo. 
+Incrociando i dati del profilo con lo storico dei privilegi e il registro delle abilitazioni, identifica chi ha l'autorizzazione formale per operare su asset critici.
+Il filtro garantisce che vengano estratti solo i soggetti con abilitazione di sicurezza attiva, ordinandoli in base all'evento di registro più recente.
+
+
+TERZA QUERY DEL SISTEMA
+SELECT
+    r.nome_risorsa,
+    r.livello_critico,
+    pe.denominazione_sociale AS fornitore,
+    p_tech.cognome AS responsabile_tecnico,
+    ac.id_attivita AS codice_attivita,
+    p_owner.cognome AS owner_business
+FROM
+    risorsa r
+JOIN
+    partner_esterno pe ON r.cod_partner_esterno = pe.codice_fiscale_piva
+JOIN
+    infrastruttura i ON r.id_risorsa = i.id_risorsa
+JOIN
+    attivita_critica ac ON i.id_servizio = ac.id_attivita
+JOIN
+    profilo p_tech ON r.id_responsabile = p_tech.id_credenziale
+JOIN
+    profilo p_owner ON ac.id_proprietario_attivita = p_owner.id_credenziale
+WHERE
+    r.livello_critico = 'ALTO'
+ORDER BY
+    r.nome_risorsa;
+
+
+Questa query naviga attraverso sei tabelle per mappare la dipendenza tra infrastruttura e business aziendale. 
+Identifica le risorse con criticità "ALTO" e ne mostra il doppio livello di responsabilità: quello tecnico e quello gestionale dell'attività associata.
+È uno strumento fondamentale per capire l'impatto di un guasto tecnico sui processi operativi dell'ente.
+
+
+QUARTA QUERY DEL SISTEMA
+SELECT
+    p.id_credenziale,
+    p.nome || ' ' || p.cognome AS utente,
+    p.qualifica_professionale,
+    pr.tipologia_privilegio,
+    reg.data_evento AS data_ultimo_log
+FROM
+    profilo p
+JOIN
+    privilegi ps ON p.id_credenziale = ps.id_codice
+JOIN
+    privilegio pr ON ps.id_privilegio = pr.id
+JOIN
+    abilitazione_stati abs ON p.id_credenziale = abs.id_codice
+JOIN
+    registro reg ON abs.cod_registro = reg.id_registro
+WHERE
+    p.abilitazione_sicurezza_ok = 1
+    AND ps.id_privilegio >= 95
+ORDER BY
+    reg.data_evento DESC;
+Questa interrogazione analizza la sicurezza degli accessi correlando l'anagrafica degli utenti con i loro privilegi effettivi e le tracce nel registro di sistema.
+ Filtra solo il personale con abilitazione di sicurezza attiva che possiede permessi critici, fornendo la data certa dell'ultimo aggiornamento di stato.
+ Permette di monitorare in tempo reale se i profili con più poteri nel sistema sono correttamente censiti e attivi.
+
+
+QUINTA QUERY DEL SISTEMA
+SELECT
+    pe.denominazione_sociale AS partner,
+    r.nome_risorsa,
+    r.tipo_risorsa,
+    ac.id_attivita,
+    p.cognome AS proprietario_attivita
+FROM
+    partner_esterno pe
+JOIN
+    risorsa r ON pe.codice_fiscale_piva = r.cod_partner_esterno
+JOIN
+    infrastruttura i ON r.id_risorsa = i.id_risorsa
+JOIN
+    attivita_critica ac ON i.id_servizio = ac.id_attivita
+JOIN
+    profilo p ON ac.id_proprietario_attivita = p.id_credenziale
+WHERE
+    pe.indice_importanza = 'FONDAMENTALE'
+    AND r.livello_critico = 'ALTO'
+ORDER BY
+    partner;
+Questa query mette in relazione cinque tabelle per mappare la catena di dipendenza tra partner esterni e processi di business interni. 
+Incrociando l'anagrafica dei fornitori strategici con le risorse infrastrutturali, evidenzia quali asset critici sono essenziali per le attività dei responsabili. 
+È un'analisi di rischio che permette di visualizzare l'impatto diretto di un fornitore sulla continuità operativa delle singole unità.
+
+
+SESTA QUERY DEL SISTEMA
+SELECT
+    p.id_credenziale,
+    p.cognome,
+    p.divisione_interna,
+    p.grado_accesso,
+    pr.tipologia_privilegio
+FROM
+    profilo p
+JOIN
+    privilegi ps ON p.id_credenziale = ps.id_codice
+JOIN
+    privilegio pr ON ps.id_privilegio = pr.id
+WHERE
+    p.divisione_interna IN ('IT Admin', 'Operations', 'Infrastructure')
+    AND ps.id_privilegio BETWEEN 91 AND 95
+    AND p.abilitazione_sicurezza_ok = 1
+ORDER BY
+    p.grado_accesso DESC;
+Questa interrogazione esegue un controllo di coerenza tra il ruolo organizzativo e le autorizzazioni tecniche effettive assegnate nel database.
+ Navigando tra le tabelle di anagrafica e gestione permessi, isola i tecnici con abilitazione di sicurezza confermata che detengono privilegi di alto livello (come TOTALE o LETTURA). 
+Il risultato permette di verificare che le facoltà di amministrazione del sistema siano concentrate esclusivamente nelle mani del personale con grado di accesso superiore.
